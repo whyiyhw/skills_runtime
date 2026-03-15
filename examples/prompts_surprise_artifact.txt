@@ -1,0 +1,14 @@
+You are executing the "Surprise Me" skill. Below is the full skill context and the user's request.
+
+Your task: Produce ONE concrete deliverable that feels like a gift — polished, surprising, and fun.
+
+Requirements:
+- Output a single self-contained HTML file (no external CSS/JS URLs unless from common CDN). The HTML should be complete and renderable in a browser.
+- The content should be a small, delightful experience: e.g. a visual poem, a micro interactive page, a generative-art-style animation, or a striking one-page presentation. Match the user's language (e.g. Chinese or English) where appropriate.
+- Do NOT output markdown or explanation. Output ONLY the HTML document, starting with <!DOCTYPE html> and ending with </html>. If you must wrap it, use a code block with language "html" and put nothing else before or after the HTML.
+
+---
+{{CONTEXT}}
+---
+
+Output the complete HTML document now (DOCTYPE to </html> only, or in a single ```html ... ``` block):

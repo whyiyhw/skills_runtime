@@ -1,0 +1,4 @@
+---
+name: installed-skill
+---
+Body
