@@ -48,11 +48,11 @@ step_out = rt.invoke("demo skill", input="custom input")  # 单 skill 调用，�
 
 ```python
 record = rt.install("https://example.com/skill.zip", name="my-skill")  # 返回 SkillRecord
-# Git 子路径安装（如 deer-flow 的 ppt-generation）：
+# Git 子路径安装（如 deer-flow 的 surprise-me）：
 record = rt.install(
     "https://github.com/bytedance/deer-flow.git",
-    name="ppt-generation",
-    subpath="skills/public/ppt-generation",
+    name="surprise-me",
+    subpath="skills/public/surprise-me",
 )
 # 或从 registry：rt.install_from_registry("skill-name", version="1.0", registry=my_registry)
 ```
@@ -82,32 +82,6 @@ result = rt.handle("run demo skill")
 - **沙箱**：`SandboxPolicy`（max_output_bytes、env_whitelist、hooks）；`PermissionHook`（before_script_execute 等）。
 - **适配**：`DefaultSkillAdapter` 统一目录型 skill；无 ecosystem/source 兼容层。
 - **可观测**：RuntimeEvent、RouteExplanation、SkillCache。
-
-## PPT 生成 Demo
-
-从 [deer-flow](https://github.com/bytedance/deer-flow) 加载 **ppt-generation** 与 **image-generation** skill，按 SKILL 流程生成演示 PPT：
-
-```bash
-pip install -e ".[demo]"   # pillow、python-pptx、requests
-python examples/demo_ppt_generation.py
-```
-
-- **无 API Key**：内置演示规划 + Pillow 占位图，合成 `examples/ppt_demo_workspace/outputs/presentation.pptx`。
-- **OpenRouter（规划）**：设置 `OPENROUTER_API_KEY` 后，可传入主题由 LLM 生成规划：
-
-```bash
-set OPENROUTER_API_KEY=sk-or-...
-python examples/demo_ppt_generation.py "Create a 5-slide product launch for an AI coding assistant"
-```
-
-- **Gemini（真实出图）**：设置 `GEMINI_API_KEY` 后，使用 deer-flow 的 [image-generation](https://github.com/bytedance/deer-flow/tree/main/skills/public/image-generation) skill 逐页生成图片（首页定风格，后续页以上一页为 reference 保持一致性），再合成 PPTX。默认每页间隔 5 秒以减轻 429 限流；可设 `GEMINI_IMAGE_DELAY_SECONDS=10` 等调整。若遇 429，稍等约 1 分钟后重试。
-
-```bash
-set GEMINI_API_KEY=...
-python examples/demo_ppt_generation.py "Create a 5-slide product launch for an AI coding assistant"
-```
-
-可同时设置 `OPENROUTER_API_KEY` 与 `GEMINI_API_KEY`，实现「LLM 规划 + Gemini 出图 + ppt-generation 合成」的完整流程。
 
 ## Surprise Me Demo（LLM 选 skill + 实际产物）
 
